@@ -10,12 +10,12 @@
 <body>
   <div class="noise" aria-hidden="true"></div>
 
-  <!-- ============ 로비 ============ -->
+  <!-- ================= 로비 ================= -->
   <main id="screen-lobby" class="screen lobby">
     <header class="title">
       <p class="eyebrow">YONGIN HIGH SCHOOL · 부산 동래구</p>
       <h1><span class="t1">용인고 야자실 괴담</span><span class="t2"><b class="flick">04:04</b> 단톡방</span></h1>
-      <p class="lead">밤 9시 야자 종이 울린 지 7시간. 중앙 현관 셔터는 내려가 있고, 단톡방 인원은 자꾸 한 명씩 늘어난다.</p>
+      <p class="lead">야자가 끝나고 7시간 뒤, 야자실에서 눈을 떴다. 시계는 04:04에서 멈춰 있고, 책상 서랍마다 내 것이 아닌 폰이 하나씩 들어 있다. 1년 전 바로 이 시각에 사라진 아이의 폰도.</p>
     </header>
 
     <section class="card" id="join-card" aria-label="방 만들기 또는 참여하기">
@@ -43,6 +43,14 @@
       </div>
       <p class="hint" id="room-count">0 / 5명</p>
       <ul id="player-list" class="players" aria-live="polite"></ul>
+      <div class="fear" id="fear-box">
+        <p class="label">공포도</p>
+        <div class="fear-opts" id="fear-opts" role="radiogroup" aria-label="공포도">
+          <button type="button" data-fear="1" role="radio">약<small>소리·글리치만</small></button>
+          <button type="button" data-fear="2" role="radio">중<small>정전·전화·갑툭튀 1회</small></button>
+          <button type="button" data-fear="3" role="radio">강<small>잦은 이벤트·갑툭튀 여러 번</small></button>
+        </div>
+      </div>
       <div class="host-ctl" id="host-ctl" hidden>
         <button id="btn-start" class="btn primary" type="button">게임 시작</button>
         <button id="btn-test" class="btn" type="button">테스트 모드 시작</button>
@@ -53,67 +61,81 @@
       <p class="err" id="room-err" role="alert"></p>
     </section>
 
-    <p class="foot">헤드폰을 권장해요 · 모든 소리는 브라우저에서 직접 합성돼요</p>
+    <section class="how">
+      <h2>이렇게 진행돼요</h2>
+      <ol>
+        <li><b>1막 · 잠금</b> 다섯 대의 폰은 서로의 잠금화면에 적힌 단서로만 열려요. 내 폰을 보고 단톡방에 말해 주세요.</li>
+        <li><b>2막 · 조사</b> 사진, 메모, 녹음, CCTV, 라디오, 보안 앱… 폰과 폰 사이를 오가는 자물쇠들을 풀어요.</li>
+        <li><b>3막 · 현관</b> 전원이 돌아오면 현관 보안 패널에서 셔터를 열어요. 마지막엔 여섯 번째 이름을 불러야 해요.</li>
+      </ol>
+      <p class="hint">제한 시간 60분 · 힌트 한 단계마다 1분 차감 · 헤드폰 권장 · 모든 소리는 브라우저에서 합성돼요</p>
+    </section>
   </main>
 
-  <!-- ============ 게임 ============ -->
+  <!-- ================= 게임 ================= -->
   <main id="screen-game" class="screen game" hidden>
-    <div class="phone" id="phone">
-      <div class="glass" id="glass">
-        <div class="status" aria-label="상태 표시줄">
-          <span class="clock">04:04</span>
-          <span class="right">
-            <svg class="wifi" viewBox="0 0 20 14" aria-hidden="true"><path d="M10 13.2l2.3-2.6a3.4 3.4 0 0 0-4.6 0z"/><path d="M5.2 8.2a6.9 6.9 0 0 1 9.6 0l1.5-1.7a9.2 9.2 0 0 0-12.6 0z" opacity=".95"/><path d="M2 4.6a11.5 11.5 0 0 1 16 0l1.5-1.7A13.8 13.8 0 0 0 .5 2.9z" opacity=".55"/></svg>
-            <span class="ssid">YONGIN_WIFI_5G</span>
-            <span class="batt" id="batt" aria-label="배터리 100%"><i id="batt-fill"></i></span>
-            <span class="batt-pct" id="batt-pct">100%</span>
-          </span>
+    <section class="stage" aria-label="내가 가진 폰">
+      <div class="phone-tabs" id="phone-tabs" role="tablist" aria-label="가진 폰"></div>
+      <div class="phone" id="phone">
+        <div class="glass" id="glass">
+          <div id="view" class="view"></div>
+          <div id="hud" class="hud-wrap" aria-live="polite"></div>
+          <div id="layer" class="layer"></div>
+          <div id="callov" class="callov" hidden></div>
+          <div id="think" class="think" hidden></div>
+          <div id="dark" class="dark" hidden></div>
+          <svg class="crack" viewBox="0 0 360 760" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="rgba(235,240,245,.5)" stroke-width="1.1" stroke-linecap="round">
+              <path d="M296 92l-38 40-22 64-41 30-12 66"/><path d="M296 92l30 58 4 70"/><path d="M296 92l-74-8-60 26-50-6"/>
+              <path d="M296 92l58-24"/><path d="M258 132l-46-18M236 196l40 30 6 46M195 226l-58 22-34 52"/><path d="M296 92l-12-60 10-32"/>
+            </g>
+            <circle cx="296" cy="92" r="7" fill="rgba(235,240,245,.16)"/>
+          </svg>
+          <div class="glitch-layer" aria-hidden="true"></div>
         </div>
-        <div id="view" class="view"></div>
-        <div id="banner" class="banner" hidden></div>
-        <div id="overlay" class="overlay" hidden></div>
-        <svg class="crack" viewBox="0 0 360 760" preserveAspectRatio="none" aria-hidden="true">
-          <g fill="none" stroke="rgba(235,240,245,.55)" stroke-width="1.1" stroke-linecap="round">
-            <path d="M296 92l-38 40-22 64-41 30-12 66"/>
-            <path d="M296 92l30 58 4 70"/>
-            <path d="M296 92l-74-8-60 26-50-6"/>
-            <path d="M296 92l58-24"/>
-            <path d="M258 132l-46-18M236 196l40 30 6 46M195 226l-58 22-34 52"/>
-            <path d="M296 92l-12-60 10-32"/>
-            <path d="M162 110l-30 40-6 38" stroke-width=".8"/>
-          </g>
-          <circle cx="296" cy="92" r="7" fill="rgba(235,240,245,.18)"/>
-        </svg>
-        <div class="glitch-layer" aria-hidden="true"></div>
+        <button class="home-btn" id="home-btn" type="button" aria-label="홈 화면으로"></button>
       </div>
-      <button class="home-btn" id="home-btn" type="button" aria-label="홈 화면으로"></button>
-    </div>
+      <p class="stage-hint" id="stage-hint">상태 표시줄 왼쪽 주황색 시간을 누르면 게임 메뉴 · 오른쪽을 누르면 제어 센터(손전등)</p>
+    </section>
 
-    <aside class="side" aria-label="팀 정보">
+    <aside class="side" aria-label="내 폰 — 단톡방과 진행">
       <div class="side-head">
-        <p class="eyebrow">방 <b id="side-code">0000</b></p>
-        <h2>용인고 야자실 괴담</h2>
+        <div>
+          <p class="eyebrow">방 <b id="side-code">0000</b> · 공포도 <b id="side-fear">중</b></p>
+          <h2 id="side-act">1막 · 잠금</h2>
+        </div>
+        <div class="timer" aria-live="off"><span class="small">05:04까지</span><b id="side-time">60:00</b></div>
       </div>
-      <div class="side-block">
-        <p class="label">중앙 현관 셔터</p>
-        <div class="lamps" id="side-lamps"></div>
+      <div class="meter" aria-hidden="true"><i id="side-batt"></i></div>
+      <div class="side-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="chat" aria-selected="true">단톡방<span class="badge-dot" id="chat-dot" hidden></span></button>
+        <button type="button" role="tab" data-tab="prog" aria-selected="false">진행 · 힌트</button>
+        <button type="button" role="tab" data-tab="panel" aria-selected="false">현관 패널</button>
       </div>
-      <div class="side-block">
-        <p class="label">배터리</p>
-        <div class="meter"><i id="side-batt"></i></div>
-        <p class="small" id="side-batt-txt">100% · 오답 1번에 -15%</p>
-      </div>
-      <div class="side-block">
-        <p class="label">함께 갇힌 사람</p>
-        <ul class="team" id="side-team"></ul>
-      </div>
-      <div class="side-block">
-        <button class="btn ghost sm" id="btn-sound" type="button" aria-pressed="true">소리 끄기</button>
-      </div>
+      <section class="side-panel" id="tab-chat" role="tabpanel">
+        <div class="chat-head"><b>용인고 단톡방</b><span class="members" id="members">0명</span></div>
+        <div class="chat-body" id="chat-body" aria-live="polite"></div>
+        <div class="chat-typing" id="chat-typing" hidden></div>
+        <div class="inputbar"><input id="chat-in" maxlength="200" autocomplete="off" placeholder="메시지 보내기" aria-label="단톡방 메시지"><button type="button" id="chat-send" aria-label="보내기"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4l2.5 8z"/></svg></button></div>
+      </section>
+      <section class="side-panel" id="tab-prog" role="tabpanel" hidden>
+        <div id="prog-list"></div>
+        <div class="team"><p class="label">함께 갇힌 사람</p><ul id="team-list"></ul></div>
+      </section>
+      <section class="side-panel" id="tab-panel" role="tabpanel" hidden>
+        <div id="panel-box"></div>
+      </section>
     </aside>
   </main>
 
+  <div id="pa" class="pa" hidden role="dialog" aria-label="학교 방송"></div>
+  <div id="scare" class="scare" hidden aria-hidden="true"></div>
+  <div id="vignette" class="vignette" hidden aria-hidden="true"></div>
+  <div id="ending" class="ending" hidden role="dialog" aria-modal="true" aria-labelledby="end-title"></div>
+
   <script src="/socket.io/socket.io.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/art.js"></script>
   <script src="client.js"></script>
 </body>
 </html>

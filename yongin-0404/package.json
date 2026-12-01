@@ -1,6 +1,6 @@
 {
   "name": "yongin-0404",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "용인고 야자실 괴담: 04:04 단톡방 — 3~5인 파운드 폰 공포 방탈출 웹 게임",
   "main": "server.js",
   "private": true,
