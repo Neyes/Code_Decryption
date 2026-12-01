@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070a">
+  <title>용인고 야자실 괴담: 04:04 단톡방</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ============ 로비 ============ -->
+  <main id="screen-lobby" class="screen lobby">
+    <header class="title">
+      <p class="eyebrow">YONGIN HIGH SCHOOL · 부산 동래구</p>
+      <h1><span class="t1">용인고 야자실 괴담</span><span class="t2"><b class="flick">04:04</b> 단톡방</span></h1>
+      <p class="lead">밤 9시 야자 종이 울린 지 7시간. 중앙 현관 셔터는 내려가 있고, 단톡방 인원은 자꾸 한 명씩 늘어난다.</p>
+    </header>
+
+    <section class="card" id="join-card" aria-label="방 만들기 또는 참여하기">
+      <div class="field">
+        <label for="nick">닉네임</label>
+        <input id="nick" maxlength="10" autocomplete="off" spellcheck="false" placeholder="예: 2학년8반_민수">
+      </div>
+      <button id="btn-create" class="btn primary" type="button">방 만들기</button>
+      <div class="or"><span>또는 코드로 참여</span></div>
+      <div class="field">
+        <label for="code">방 코드</label>
+        <div class="row">
+          <input id="code" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4자리">
+          <button id="btn-join" class="btn" type="button">방 참여하기</button>
+        </div>
+      </div>
+      <p class="err" id="lobby-err" role="alert"></p>
+    </section>
+
+    <section class="card" id="room-card" aria-label="대기실" hidden>
+      <div class="room-code">
+        <span>방 코드</span>
+        <b id="room-code">0000</b>
+        <button id="btn-copy" class="btn ghost sm" type="button">코드 복사</button>
+      </div>
+      <p class="hint" id="room-count">0 / 5명</p>
+      <ul id="player-list" class="players" aria-live="polite"></ul>
+      <div class="host-ctl" id="host-ctl" hidden>
+        <button id="btn-start" class="btn primary" type="button">게임 시작</button>
+        <button id="btn-test" class="btn" type="button">테스트 모드 시작</button>
+        <p class="hint">3~5명이 모이면 게임 시작이 켜져요. 테스트 모드는 인원 제한 없이 바로 시작해요. 브라우저 창을 여러 개 열어 각각 참여해 보세요.</p>
+      </div>
+      <p class="hint" id="wait-msg" hidden>방장이 시작하기를 기다리는 중…</p>
+      <button id="btn-leave" class="btn ghost" type="button">나가기</button>
+      <p class="err" id="room-err" role="alert"></p>
+    </section>
+
+    <p class="foot">헤드폰을 권장해요 · 모든 소리는 브라우저에서 직접 합성돼요</p>
+  </main>
+
+  <!-- ============ 게임 ============ -->
+  <main id="screen-game" class="screen game" hidden>
+    <div class="phone" id="phone">
+      <div class="glass" id="glass">
+        <div class="status" aria-label="상태 표시줄">
+          <span class="clock">04:04</span>
+          <span class="right">
+            <svg class="wifi" viewBox="0 0 20 14" aria-hidden="true"><path d="M10 13.2l2.3-2.6a3.4 3.4 0 0 0-4.6 0z"/><path d="M5.2 8.2a6.9 6.9 0 0 1 9.6 0l1.5-1.7a9.2 9.2 0 0 0-12.6 0z" opacity=".95"/><path d="M2 4.6a11.5 11.5 0 0 1 16 0l1.5-1.7A13.8 13.8 0 0 0 .5 2.9z" opacity=".55"/></svg>
+            <span class="ssid">YONGIN_WIFI_5G</span>
+            <span class="batt" id="batt" aria-label="배터리 100%"><i id="batt-fill"></i></span>
+            <span class="batt-pct" id="batt-pct">100%</span>
+          </span>
+        </div>
+        <div id="view" class="view"></div>
+        <div id="banner" class="banner" hidden></div>
+        <div id="overlay" class="overlay" hidden></div>
+        <svg class="crack" viewBox="0 0 360 760" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="rgba(235,240,245,.55)" stroke-width="1.1" stroke-linecap="round">
+            <path d="M296 92l-38 40-22 64-41 30-12 66"/>
+            <path d="M296 92l30 58 4 70"/>
+            <path d="M296 92l-74-8-60 26-50-6"/>
+            <path d="M296 92l58-24"/>
+            <path d="M258 132l-46-18M236 196l40 30 6 46M195 226l-58 22-34 52"/>
+            <path d="M296 92l-12-60 10-32"/>
+            <path d="M162 110l-30 40-6 38" stroke-width=".8"/>
+          </g>
+          <circle cx="296" cy="92" r="7" fill="rgba(235,240,245,.18)"/>
+        </svg>
+        <div class="glitch-layer" aria-hidden="true"></div>
+      </div>
+      <button class="home-btn" id="home-btn" type="button" aria-label="홈 화면으로"></button>
+    </div>
+
+    <aside class="side" aria-label="팀 정보">
+      <div class="side-head">
+        <p class="eyebrow">방 <b id="side-code">0000</b></p>
+        <h2>용인고 야자실 괴담</h2>
+      </div>
+      <div class="side-block">
+        <p class="label">중앙 현관 셔터</p>
+        <div class="lamps" id="side-lamps"></div>
+      </div>
+      <div class="side-block">
+        <p class="label">배터리</p>
+        <div class="meter"><i id="side-batt"></i></div>
+        <p class="small" id="side-batt-txt">100% · 오답 1번에 -15%</p>
+      </div>
+      <div class="side-block">
+        <p class="label">함께 갇힌 사람</p>
+        <ul class="team" id="side-team"></ul>
+      </div>
+      <div class="side-block">
+        <button class="btn ghost sm" id="btn-sound" type="button" aria-pressed="true">소리 끄기</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
